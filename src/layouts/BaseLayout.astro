@@ -1,6 +1,7 @@
 ---
 import '@/styles/global.css';
 import '@/styles/main.scss';
+import Loader from '@/components/Loader.astro';
 import { siteContent } from '@/data/siteContent';
 
 interface Props {
@@ -58,8 +59,24 @@ const structuredData = {
     />
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
+    <script is:inline>
+      document.documentElement.classList.add('is-loading');
+    </script>
+    <noscript>
+      <style>
+        .site-root.is-loading,
+        .site-root.is-loading body {
+          overflow: visible;
+        }
+
+        .loader {
+          display: none;
+        }
+      </style>
+    </noscript>
   </head>
   <body class="site">
+    <Loader />
     <slot />
   </body>
 </html>

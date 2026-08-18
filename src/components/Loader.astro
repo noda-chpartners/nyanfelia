@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+import catAngel from '@/assets/images/nekotenshi.png';
+import paw from '@/assets/images/nikukyu01.png';
+---
+
+<div class="loader" data-loader role="status" aria-label="読み込み中">
+  <div class="loader__inner">
+    <Image
+      class="loader__logo"
+      src={logo}
+      alt="にゃんふぇりあ Nyanfelia"
+      width={600}
+      height={200}
+      loading="eager"
+      fetchpriority="high"
+    />
+
+    <div class="loader__visual" aria-hidden="true">
+      <span class="loader__halo"></span>
+      <Image class="loader__cat" src={catAngel} alt="" width={320} height={320} loading="eager" />
+    </div>
+
+    <p class="loader__status">
+      <span class="loader__label">NOW LOADING</span>
+      <span class="loader__count" data-loader-count>00</span>
+      <span class="loader__unit">%</span>
+    </p>
+
+    <span class="loader__track" aria-hidden="true">
+      <span class="loader__bar" data-loader-bar></span>
+    </span>
+
+    <span class="loader__paws" aria-hidden="true">
+      <Image class="loader__paw" src={paw} alt="" width={72} height={72} loading="eager" />
+      <Image class="loader__paw" src={paw} alt="" width={72} height={72} loading="eager" />
+      <Image class="loader__paw" src={paw} alt="" width={72} height={72} loading="eager" />
+    </span>
+  </div>
+</div>
+
+<script>
+  import '@/scripts/loader';
+</script>
