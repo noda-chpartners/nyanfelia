@@ -1,4 +1,4 @@
-const MIN_VISIBLE = 900;
+const MIN_VISIBLE = 1500;
 const MAX_VISIBLE = 6000;
 const TICK_INTERVAL = 60;
 
