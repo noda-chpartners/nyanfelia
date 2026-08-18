@@ -169,7 +169,18 @@
   margin-left: 4px;
 }
 
+/* ヘッダーの実寸に合わせて scroll-padding-top を追従させる */
+@media (max-width: 1100px) {
+  .site-root {
+    --header-height: 76px;
+  }
+}
+
 @media (max-width: 700px) {
+  .site-root {
+    --header-height: 68px;
+  }
+
   .container {
     width: min(calc(100% - 36px), var(--container));
   }

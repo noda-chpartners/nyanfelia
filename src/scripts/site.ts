@@ -6,7 +6,6 @@ gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const header = document.querySelector<HTMLElement>('[data-header]');
 
 // ローダー表示中は導入アニメーションとスクロールを保留する
 const whenReady = (callback: () => void) => {
@@ -16,8 +15,6 @@ const whenReady = (callback: () => void) => {
   }
   window.addEventListener('nyanfelia:loaded', () => callback(), { once: true });
 };
-
-const headerOffset = () => -(header?.offsetHeight ?? 0);
 
 const findTarget = (hash: string) => {
   if (hash.length < 2) return null;
@@ -46,18 +43,22 @@ if (!reducedMotion) {
   whenReady(() => instance.start());
 }
 
-const scrollToTarget = (target: HTMLElement) => {
+// 固定ヘッダー分の余白は html の scroll-padding-top に一元化しており、
+// Lenis の scrollTo も scrollIntoView もその値を尊重する
+const scrollToTarget = (target: HTMLElement, immediate = false) => {
   if (lenis) {
     lenis.scrollTo(target, {
-      offset: headerOffset(),
+      immediate,
       duration: 1.2,
       easing: (t) => 1 - Math.pow(1 - t, 3),
     });
     return;
   }
 
-  const top = target.getBoundingClientRect().top + window.scrollY + headerOffset();
-  window.scrollTo({ top: Math.max(0, top), behavior: reducedMotion ? 'auto' : 'smooth' });
+  target.scrollIntoView({
+    block: 'start',
+    behavior: immediate || reducedMotion ? 'auto' : 'smooth',
+  });
 };
 
 document.addEventListener('click', (event) => {
@@ -79,16 +80,12 @@ document.addEventListener('click', (event) => {
   window.history.replaceState(null, '', url.hash);
 });
 
-// 固定ヘッダー分を考慮して、ハッシュ付きURLで開いた場合の位置を補正する
+// ハッシュ付きURLで開いた場合もヘッダーに隠れない位置へ合わせ直す
 whenReady(() => {
   ScrollTrigger.refresh();
 
   const target = findTarget(window.location.hash);
-  if (!target) return;
-
-  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + headerOffset());
-  if (lenis) lenis.scrollTo(top, { immediate: true });
-  else window.scrollTo({ top, behavior: 'auto' });
+  if (target) scrollToTarget(target, true);
 });
 
 if (!reducedMotion) {
