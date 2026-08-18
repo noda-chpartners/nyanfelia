@@ -108,6 +108,7 @@
 .header__nav-link:focus-visible,
 .menu-toggle:focus-visible,
 .mobile-menu__link:focus-visible,
+.mobile-menu__social-link:focus-visible,
 .social-link:focus-visible,
 .footer__link:focus-visible {
   outline: 3px solid var(--color-yellow);

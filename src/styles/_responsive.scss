@@ -577,6 +577,24 @@
     font-size: 19px;
   }
 
+  .mobile-menu__footer {
+    gap: 10px;
+  }
+
+  .mobile-menu__social {
+    gap: 10px;
+  }
+
+  .mobile-menu__social-link {
+    width: 44px;
+    height: 44px;
+  }
+
+  .mobile-menu__social-link .brand-icon {
+    width: 18px;
+    height: 18px;
+  }
+
   .mobile-menu__phone {
     padding: 11px 14px;
   }
@@ -629,6 +647,15 @@
 
   .mobile-menu__label {
     font-size: clamp(17px, 4vh, 23px);
+  }
+
+  .mobile-menu__footer {
+    gap: 8px;
+  }
+
+  .mobile-menu__social-link {
+    width: 40px;
+    height: 40px;
   }
 
   .mobile-menu__phone {

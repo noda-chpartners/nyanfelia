@@ -1,7 +1,15 @@
 ---
 import { Image } from 'astro:assets';
+import { siInstagram, siLine, siX } from 'simple-icons';
+import BrandIcon from './BrandIcon.astro';
 import logo from '@/assets/images/logo.png';
 import { navigation, siteContent } from '@/data/siteContent';
+
+const mobileSocials = [
+  { ...siteContent.social.instagram, icon: siInstagram, modifier: 'instagram' },
+  { ...siteContent.social.x, icon: siX, modifier: 'x' },
+  { ...siteContent.social.line, icon: siLine, modifier: 'line' },
+] as const;
 ---
 
 <header class="header" data-header>
@@ -55,10 +63,26 @@ import { navigation, siteContent } from '@/data/siteContent';
           </a>
         ))}
       </nav>
-      <a class="mobile-menu__phone" href={siteContent.phone.href} data-menu-link>
-        <span class="mobile-menu__phone-label">お電話はこちら</span>
-        <span class="mobile-menu__phone-number">{siteContent.phone.display}</span>
-      </a>
+      <div class="mobile-menu__footer">
+        <nav class="mobile-menu__social" aria-label="公式SNS">
+          {mobileSocials.map((item) => (
+            <a
+              class={`mobile-menu__social-link mobile-menu__social-link--${item.modifier}`}
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${item.label} ${item.account}`}
+              data-menu-link
+            >
+              <BrandIcon icon={item.icon} />
+            </a>
+          ))}
+        </nav>
+        <a class="mobile-menu__phone" href={siteContent.phone.href} data-menu-link>
+          <span class="mobile-menu__phone-label">お電話はこちら</span>
+          <span class="mobile-menu__phone-number">{siteContent.phone.display}</span>
+        </a>
+      </div>
     </div>
   </div>
 </header>

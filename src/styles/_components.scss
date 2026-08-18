@@ -174,7 +174,7 @@
   top: 0;
   left: 0;
   display: grid;
-  grid-template-columns: minmax(200px, 280px) 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   width: 100%;
   height: var(--header-height);
@@ -187,6 +187,7 @@
 
 .header__brand {
   display: flex;
+  justify-self: start;
   width: min(220px, 18vw);
   min-width: 175px;
 }
@@ -229,6 +230,7 @@
 
 .header__phone {
   display: grid;
+  justify-self: end;
   justify-items: end;
   color: var(--color-ink-deep);
   text-decoration: none;
@@ -369,6 +371,53 @@
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.16em;
+}
+
+.mobile-menu__footer {
+  display: grid;
+  gap: 14px;
+}
+
+.mobile-menu__social {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mobile-menu__social-link {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(79, 159, 224, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 22px rgba(70, 135, 190, 0.12);
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mobile-menu__social-link:hover,
+.mobile-menu__social-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 26px rgba(70, 135, 190, 0.18);
+}
+
+.mobile-menu__social-link .brand-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.mobile-menu__social-link--instagram {
+  color: #e4405f;
+}
+
+.mobile-menu__social-link--x {
+  color: #111111;
+}
+
+.mobile-menu__social-link--line {
+  color: #06c755;
 }
 
 .mobile-menu__phone {
