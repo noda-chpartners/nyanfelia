@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import cloudImage from '@/assets/images/between-section01.png';
+
+interface Props {
+  placement?: 'boundary' | 'hero';
+}
+
+const { placement = 'boundary' } = Astro.props;
+---
+
+<div class:list={['cloud-divider', `cloud-divider--${placement}`]} aria-hidden="true">
+  <Image class="cloud-divider__image" src={cloudImage} alt="" />
+</div>

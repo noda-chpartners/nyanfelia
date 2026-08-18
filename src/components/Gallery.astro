@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import tennai01 from '@/assets/images/tennai01.jpg';
+import tennai02 from '@/assets/images/tennai02.jpg';
+import tennai03 from '@/assets/images/tennai03.jpg';
+import instax03 from '@/assets/images/instax03.png';
+import instax04 from '@/assets/images/instax04.png';
+import DecorativeImage from './DecorativeImage.astro';
+---
+
+<section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+  <DecorativeImage class="gallery__ribbon" kind="ribbon" />
+  <DecorativeImage class="gallery__diamond" kind="diamond" />
+  <div class="gallery__inner container">
+    <div id="gallery-title">
+      <SectionHeading eyebrow="INSIDE NYANFELIA" title="店内のご紹介" />
+    </div>
+    <p class="gallery__intro" data-reveal>空と雲を思わせる店内でお過ごしいただけます。</p>
+
+    <div class="gallery__stage" data-reveal-group>
+      <figure class="gallery__photo gallery__photo--one" data-reveal>
+        <Image class="gallery__image" src={tennai01} alt="青い照明と空模様の壁紙がある店内" width={820} height={615} />
+      </figure>
+      <figure class="gallery__photo gallery__photo--two" data-reveal>
+        <Image class="gallery__image" src={tennai02} alt="にゃんふぇりあのカウンター付近" width={640} height={480} />
+      </figure>
+      <figure class="gallery__photo gallery__photo--three" data-reveal>
+        <Image class="gallery__image" src={tennai03} alt="にゃんふぇりあの客席" width={680} height={510} />
+      </figure>
+      <Image class="gallery__instax gallery__instax--one" src={instax03} alt="" width={220} height={294} data-parallax="0.05" />
+      <Image class="gallery__instax gallery__instax--two" src={instax04} alt="" width={190} height={254} data-parallax="0.08" />
+      <p class="gallery__caption">TEN SEATS<br />IN THE SKY</p>
+    </div>
+  </div>
+</section>

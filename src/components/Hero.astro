@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+import chara from '@/assets/images/chara01.png';
+import catAngel from '@/assets/images/nekotenshi.png';
+import wingLeft from '@/assets/images/hane-left.png';
+import wingRight from '@/assets/images/hane-right.png';
+import paw from '@/assets/images/nikukyu01.png';
+import CloudDivider from './CloudDivider.astro';
+import DecorativeImage from './DecorativeImage.astro';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero__sky" aria-hidden="true"></div>
+  <div class="hero__sparkles" aria-hidden="true"></div>
+
+  <Image class="hero__wing hero__wing--left" src={wingLeft} alt="" width={680} height={680} loading="eager" />
+  <Image class="hero__wing hero__wing--right" src={wingRight} alt="" width={680} height={680} loading="eager" />
+  <Image class="hero__paw" src={paw} alt="" width={240} height={240} loading="eager" />
+  <DecorativeImage class="hero__ribbon" kind="ribbon" loading="eager" />
+  <DecorativeImage class="hero__diamond" kind="diamond" loading="eager" />
+
+  <div class="hero__content container">
+    <div class="hero__copy" data-hero-copy>
+      <p class="hero__eyebrow">SHINJUKU KABUKICHO</p>
+      <h1 class="sr-only" id="hero-title">新宿・歌舞伎町のにゃんふぇりあ</h1>
+      <Image
+        class="hero__logo"
+        src={logo}
+        alt="にゃんふぇりあ Nyanfelia"
+        width={750}
+        height={250}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <p class="hero__message">
+        <span class="hero__message-line">新宿・歌舞伎町7階で</span>
+        <span class="hero__message-line">19時からお待ちしています</span>
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#menu">人気メニューを見る</a>
+        <a class="button button--ghost" href="#access">店舗情報を見る</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-hero-visual>
+      <span class="hero__halo" aria-hidden="true"></span>
+      <Image
+        class="hero__character"
+        src={chara}
+        alt="にゃんふぇりあの猫天使キャラクター"
+        width={900}
+        height={900}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <Image class="hero__cat" src={catAngel} alt="" width={180} height={180} loading="eager" />
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#about" aria-label="にゃんふぇりあについてへスクロール">
+    <span class="hero__scroll-text">SCROLL</span>
+    <span class="hero__scroll-line" aria-hidden="true"></span>
+  </a>
+
+  <CloudDivider placement="hero" />
+</section>

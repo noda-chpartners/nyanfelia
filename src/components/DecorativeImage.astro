@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import diamond from '@/assets/images/dia.png';
+import ribbon from '@/assets/images/ribbon.png';
+
+interface Props {
+  kind: 'diamond' | 'ribbon';
+  class?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const { kind, class: className, loading = 'lazy' } = Astro.props;
+const images = { diamond, ribbon } as const;
+---
+
+<Image
+  class:list={['decorative-image', `decorative-image--${kind}`, className]}
+  src={images[kind]}
+  alt=""
+  loading={loading}
+/>

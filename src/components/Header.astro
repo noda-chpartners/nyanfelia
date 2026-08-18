@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+import { navigation, siteContent } from '@/data/siteContent';
+---
+
+<header class="header" data-header>
+  <a class="header__brand" href="#top" aria-label="にゃんふぇりあ トップへ">
+    <Image
+      class="header__logo"
+      src={logo}
+      alt="にゃんふぇりあ Nyanfelia"
+      width={300}
+      height={100}
+      loading="eager"
+    />
+  </a>
+
+  <nav class="header__nav" aria-label="メインナビゲーション">
+    {navigation.slice(1).map((item) => (
+      <a class="header__nav-link" href={item.href}>
+        <span class="header__nav-ja">{item.label}</span>
+        <span class="header__nav-en">{item.subLabel}</span>
+      </a>
+    ))}
+  </nav>
+
+  <a class="header__phone" href={siteContent.phone.href}>
+    <span class="header__phone-label">TEL</span>
+    <span class="header__phone-number">{siteContent.phone.display}</span>
+  </a>
+
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="メニューを開く"
+    aria-controls="mobile-menu"
+    aria-expanded="false"
+    data-menu-toggle
+  >
+    <span class="menu-toggle__line"></span>
+    <span class="menu-toggle__line"></span>
+    <span class="menu-toggle__label">MENU</span>
+  </button>
+
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+    <div class="mobile-menu__inner">
+      <p class="mobile-menu__eyebrow">NYANFELIA NAVIGATION</p>
+      <nav class="mobile-menu__nav" aria-label="モバイルナビゲーション">
+        {navigation.map((item, index) => (
+          <a class="mobile-menu__link" href={item.href} data-menu-link>
+            <span class="mobile-menu__number">0{index + 1}</span>
+            <span class="mobile-menu__label">{item.label}</span>
+            <span class="mobile-menu__sub-label">{item.subLabel}</span>
+          </a>
+        ))}
+      </nav>
+      <a class="mobile-menu__phone" href={siteContent.phone.href} data-menu-link>
+        <span class="mobile-menu__phone-label">お電話はこちら</span>
+        <span class="mobile-menu__phone-number">{siteContent.phone.display}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '@/scripts/menu';
+</script>

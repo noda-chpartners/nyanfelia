@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import omuraisu from '@/assets/images/omuraisu.png';
+import instax01 from '@/assets/images/instax01.png';
+import instax02 from '@/assets/images/instax02.png';
+import gachagacha from '@/assets/images/gachagacha.png';
+import chara03 from '@/assets/images/chara03.png';
+import paw from '@/assets/images/nikukyu02.png';
+import DecorativeImage from './DecorativeImage.astro';
+import { siteContent } from '@/data/siteContent';
+
+const menuVisuals = [
+  { image: omuraisu, alt: 'お絵描きオムライス', type: 'omelette' },
+  { image: instax01, secondImage: instax02, alt: 'お絵描きチェキ', type: 'instax' },
+  { image: gachagacha, alt: 'シャンパンガチャ', type: 'gacha' },
+] as const;
+---
+
+<section class="popular-menu section" id="menu" aria-labelledby="menu-title">
+  <Image class="popular-menu__paw" src={paw} alt="" width={280} height={280} data-parallax="0.04" />
+  <Image class="popular-menu__character" src={chara03} alt="" width={360} height={360} data-parallax="0.08" />
+  <DecorativeImage class="popular-menu__diamond" kind="diamond" />
+  <DecorativeImage class="popular-menu__ribbon" kind="ribbon" />
+
+  <div class="popular-menu__inner container">
+    <div id="menu-title">
+      <SectionHeading eyebrow="POPULAR MENU" title="人気メニュー" />
+    </div>
+    <p class="popular-menu__intro" data-reveal>にゃんふぇりあで人気の3品をご紹介します。</p>
+
+    <ol class="menu-list">
+      {siteContent.menus.map((menu, index) => {
+        const visual = menuVisuals[index];
+        return (
+          <li class:list={['menu-item', `menu-item--${visual.type}`]} data-reveal>
+            <div class="menu-item__visual">
+              <span class="menu-item__orbit" aria-hidden="true"></span>
+              <Image class="menu-item__image" src={visual.image} alt={visual.alt} width={620} height={620} />
+              {'secondImage' in visual && (
+                <Image class="menu-item__image menu-item__image--second" src={visual.secondImage} alt="" width={360} height={480} />
+              )}
+            </div>
+            <div class="menu-item__content">
+              <span class="menu-item__rank">No.{menu.rank}</span>
+              <h3 class="menu-item__name">{menu.name}</h3>
+              <p class="menu-item__price">{menu.price}</p>
+              <span class="menu-item__rule" aria-hidden="true"></span>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import logo from '@/assets/images/logo.png';
+import catAngel from '@/assets/images/nekotenshi.png';
+import DecorativeImage from './DecorativeImage.astro';
+import { siteContent } from '@/data/siteContent';
+---
+
+<section class="access section" id="access" aria-labelledby="access-title">
+  <DecorativeImage class="access__diamond" kind="diamond" />
+  <DecorativeImage class="access__ribbon" kind="ribbon" />
+  <div class="access__inner container">
+    <div class="access__content">
+      <div id="access-title">
+        <SectionHeading eyebrow="SHOP INFORMATION" title="店舗情報" align="left" />
+      </div>
+
+      <dl class="access__list" data-reveal>
+        <div class="access__row">
+          <dt class="access__label">店舗名</dt>
+          <dd class="access__value">{siteContent.name}</dd>
+        </div>
+        <div class="access__row">
+          <dt class="access__label">住所</dt>
+          <dd class="access__value">{siteContent.address}</dd>
+        </div>
+        <div class="access__row">
+          <dt class="access__label">アクセス</dt>
+          <dd class="access__value">{siteContent.access}</dd>
+        </div>
+        <div class="access__row">
+          <dt class="access__label">営業時間</dt>
+          <dd class="access__value access__value--hours">
+            {siteContent.hours.map((item) => (
+              <span class="access__hours-line">{item.label}：{item.value}</span>
+            ))}
+          </dd>
+        </div>
+        <div class="access__row">
+          <dt class="access__label">定休日</dt>
+          <dd class="access__value">{siteContent.closed}</dd>
+        </div>
+        <div class="access__row">
+          <dt class="access__label">席数</dt>
+          <dd class="access__value">{siteContent.seats}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <aside class="access__panel" data-reveal>
+      <Image class="access__logo" src={logo} alt="にゃんふぇりあ" width={480} height={160} />
+      <p class="access__panel-label">ご来店前のお問い合わせ</p>
+      <a class="access__tel" href={siteContent.phone.href}>
+        <span class="access__tel-small">TEL</span>
+        <span class="access__tel-number">{siteContent.phone.display}</span>
+      </a>
+      <p class="access__station">{siteContent.access}</p>
+      <Image class="access__cat" src={catAngel} alt="" width={180} height={180} />
+    </aside>
+  </div>
+</section>

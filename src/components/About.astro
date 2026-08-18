@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import tennai01 from '@/assets/images/tennai01.jpg';
+import tennai02 from '@/assets/images/tennai02.jpg';
+import chara02 from '@/assets/images/chara02.png';
+import DecorativeImage from './DecorativeImage.astro';
+import { siteContent } from '@/data/siteContent';
+---
+
+<section class="about section" id="about" aria-labelledby="about-title">
+  <DecorativeImage class="about__ribbon" kind="ribbon" />
+  <div class="about__inner container">
+    <div class="about__visual" data-reveal-group>
+      <div class="about__photo about__photo--main" data-reveal>
+        <Image class="about__photo-image" src={tennai01} alt="にゃんふぇりあの店内" width={900} height={675} />
+      </div>
+      <div class="about__photo about__photo--sub" data-reveal>
+        <Image class="about__photo-image" src={tennai02} alt="にゃんふぇりあの店内の様子" width={540} height={405} />
+      </div>
+      <Image class="about__character" src={chara02} alt="" width={300} height={300} data-parallax="0.06" />
+      <DecorativeImage class="about__diamond" kind="diamond" />
+    </div>
+
+    <div class="about__content">
+      <div id="about-title">
+        <SectionHeading eyebrow="WELCOME TO NYANFELIA" title="にゃんふぇりあへようこそ" align="left" />
+      </div>
+      <p class="about__lead" data-reveal>
+        <span class="about__lead-line">新宿・西武新宿・東新宿から徒歩7分。</span>
+        <span class="about__lead-line">歌舞伎町の7階で、19時から営業しています。</span>
+      </p>
+      <p class="about__text" data-reveal>
+        店内は全10席。平日も土日祝も営業時間は19-L、定休日はありません。
+        ご来店前のお問い合わせは、お電話または公式SNSからご確認ください。
+      </p>
+      <dl class="about__facts" data-reveal>
+        <div class="about__fact">
+          <dt class="about__fact-label">OPEN</dt>
+          <dd class="about__fact-value">19-L</dd>
+        </div>
+        <div class="about__fact">
+          <dt class="about__fact-label">CLOSED</dt>
+          <dd class="about__fact-value">{siteContent.closed}</dd>
+        </div>
+        <div class="about__fact">
+          <dt class="about__fact-label">SEATS</dt>
+          <dd class="about__fact-value">{siteContent.seats}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

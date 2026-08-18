@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import logo from '@/assets/images/logo.png';
+import { navigation, siteContent } from '@/data/siteContent';
+---
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <a class="footer__brand" href="#top">
+      <Image class="footer__logo" src={logo} alt="にゃんふぇりあ" width={360} height={120} />
+    </a>
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      {navigation.map((item) => (
+        <a class="footer__link" href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+    <div class="footer__contact">
+      <p class="footer__address">{siteContent.address}</p>
+      <a class="footer__phone" href={siteContent.phone.href}>{siteContent.phone.display}</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <p class="footer__copyright">© NYANFELIA</p>
+    <a class="footer__to-top" href="#top">PAGE TOP</a>
+  </div>
+</footer>

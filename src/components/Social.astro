@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import { siInstagram, siLine, siX } from 'simple-icons';
+import BrandIcon from './BrandIcon.astro';
+import chara04 from '@/assets/images/chara04.png';
+import DecorativeImage from './DecorativeImage.astro';
+import { siteContent } from '@/data/siteContent';
+---
+
+<section class="social section" aria-labelledby="social-title">
+  <DecorativeImage class="social__ribbon" kind="ribbon" />
+  <DecorativeImage class="social__diamond" kind="diamond" />
+  <div class="social__inner container">
+    <div class="social__content" data-reveal>
+      <p class="social__eyebrow">FOLLOW US</p>
+      <h2 class="social__title" id="social-title">
+        <span class="social__title-line">最新情報は</span>
+        <span class="social__title-line">公式SNSから</span>
+      </h2>
+      <div class="social__links">
+        <a class="social-link social-link--instagram" href={siteContent.social.instagram.href} target="_blank" rel="noreferrer">
+          <BrandIcon icon={siInstagram} />
+          <span class="social-link__text">
+            <span class="social-link__label">{siteContent.social.instagram.label}</span>
+            <span class="social-link__account">{siteContent.social.instagram.account}</span>
+          </span>
+          <span class="social-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="social-link social-link--x" href={siteContent.social.x.href} target="_blank" rel="noreferrer">
+          <BrandIcon icon={siX} />
+          <span class="social-link__text">
+            <span class="social-link__label">{siteContent.social.x.label}</span>
+            <span class="social-link__account">{siteContent.social.x.account}</span>
+          </span>
+          <span class="social-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="social-link social-link--line" href={siteContent.social.line.href} target="_blank" rel="noreferrer">
+          <BrandIcon icon={siLine} />
+          <span class="social-link__text">
+            <span class="social-link__label">{siteContent.social.line.label}</span>
+            <span class="social-link__account">{siteContent.social.line.account}</span>
+          </span>
+          <span class="social-link__arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="social__visual" data-reveal>
+      <span class="social__circle" aria-hidden="true"></span>
+      <Image class="social__character" src={chara04} alt="にゃんふぇりあの猫天使キャラクター" width={560} height={560} />
+    </div>
+  </div>
+</section>
